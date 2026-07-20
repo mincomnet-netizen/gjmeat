@@ -1,0 +1,718 @@
+/* HR module styles: payroll and HR settings. */
+
+.hr-payroll-table .table-row {
+    grid-template-columns: minmax(170px, .92fr) minmax(160px, .86fr) minmax(150px, .78fr) minmax(210px, 1.1fr) minmax(140px, .74fr);
+}
+
+.payroll-board {
+    padding: 0 12px 12px;
+    background: #fffdfa;
+}
+
+.payroll-weekbar {
+    margin-bottom: 10px;
+}
+
+.page-payroll .panel-head .hr-range-filter {
+    display: none;
+}
+
+.payroll-tools {
+    margin-left: auto;
+}
+
+.payroll-grid-scroll {
+    overflow: auto;
+    border: 1px solid #eadfd5;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.payroll-grid {
+    width: 100%;
+    min-width: 880px;
+    border-collapse: collapse;
+}
+
+.payroll-grid.without-allowance {
+    min-width: 760px;
+}
+
+.payroll-grid th,
+.payroll-grid td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #eee5dc;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.payroll-grid th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fbf3ea;
+    color: #6d6258;
+    font-size: 12px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.payroll-sort-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 26px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.payroll-sort-link b {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #e4d8cd;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #9a8d80;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.payroll-sort-link.active b {
+    border-color: var(--brand-2);
+    background: #fff4ed;
+    color: var(--brand-2);
+}
+
+.payroll-sort-link:hover b {
+    border-color: var(--brand);
+    color: var(--brand);
+}
+
+.payroll-grid th.employee-col {
+    width: 260px;
+}
+
+.payroll-grid th.total-col {
+    width: 170px;
+}
+
+.payroll-grid td strong,
+.payroll-grid td small {
+    display: inline;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.payroll-grid td strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.payroll-grid td small {
+    margin-top: 0;
+    margin-left: 6px;
+    color: #817469;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.payroll-work-cell strong + strong {
+    margin-left: 8px;
+}
+
+.payroll-work-cell small {
+    color: #9a8d80;
+}
+
+.payroll-grid .employee-cell {
+    padding: 6px 10px;
+}
+
+.payroll-grid .attendance-employee {
+    gap: 7px;
+}
+
+.payroll-grid .attendance-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.payroll-grid .attendance-employee > span:last-child {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.payroll-grid .attendance-employee strong,
+.payroll-grid .attendance-employee small {
+    display: inline;
+    margin: 0;
+}
+
+.payroll-grid tbody tr:hover {
+    background: #fff8f0;
+}
+
+.payroll-total-cell strong {
+    color: var(--ok);
+    font-size: 14px;
+}
+
+.hr-settings-form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hr-settings-form > label:nth-of-type(1) {
+    grid-column: span 1;
+}
+
+.hr-settings-form > label:nth-of-type(2) {
+    grid-column: span 3;
+}
+
+.hr-settings-form .hr-setting-form-accordion {
+    grid-column: 1 / -1;
+}
+
+.hr-pay-preset-form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+}
+
+.hr-pay-preset-form label:nth-of-type(1) {
+    grid-column: span 2;
+}
+
+.hr-pay-preset-form label:nth-of-type(11),
+.hr-pay-preset-form label:nth-of-type(12) {
+    grid-column: span 2;
+}
+
+.hr-pay-preset-form label.form-switch {
+    grid-column: span 1;
+    align-self: stretch;
+    min-height: 48px;
+}
+
+.hr-pay-preset-form label.form-switch .switch-text {
+    white-space: nowrap;
+}
+
+.pay-preset-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.pay-preset-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 8px 10px;
+    border: 1px solid #e8ded4;
+    border-left: 4px solid rgba(169, 52, 34, .58);
+    border-radius: 8px;
+    background: #fffdfa;
+    box-shadow: 0 8px 18px rgba(48, 41, 35, .04);
+    transition: border-color .14s ease, box-shadow .14s ease, transform .14s ease;
+}
+
+.pay-preset-row:hover {
+    border-color: #d9cbbd;
+    box-shadow: 0 12px 24px rgba(48, 41, 35, .07);
+    transform: translateY(-1px);
+}
+
+.pay-preset-row > span {
+    display: flex;
+    align-items: baseline;
+    flex-direction: row;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pay-preset-row > span:not(.row-actions) {
+    flex: 1 1 0;
+    min-width: 120px;
+}
+
+.pay-preset-row > span:first-child {
+    flex-basis: 170px;
+}
+
+.pay-preset-row strong,
+.pay-preset-row small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pay-preset-row strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.pay-preset-row small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pay-preset-row .row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 5px;
+    flex: 0 0 auto;
+    min-width: max-content;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.pay-preset-row .row-actions form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.pay-preset-row .row-action {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 6px 9px;
+}
+
+.pay-preset-row .status-pill {
+    flex: 0 0 auto;
+}
+
+.employee-pay-history-table {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.employee-pay-history-table .table-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .68fr) minmax(0, 1.12fr) minmax(0, .62fr) minmax(98px, auto);
+    width: 100%;
+    min-width: 0;
+}
+
+.employee-pay-history-table .table-head > span {
+    overflow: hidden;
+    padding: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.employee-pay-history-table .table-head > span:last-child {
+    justify-content: flex-end;
+}
+
+.employees-management-area > .panel.page-cost-history-panel {
+    grid-column: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.employees-management-area > .panel.page-cost-history-panel .empty-table {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.employee-pay-history-row > span {
+    align-items: baseline;
+    flex-direction: row;
+    gap: 6px;
+    overflow: hidden;
+    min-width: 0;
+    padding: 7px 6px;
+    white-space: nowrap;
+}
+
+.employee-pay-history-row strong,
+.employee-pay-history-row small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.employee-pay-history-row small {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.employee-pay-history-row .row-actions {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    overflow: visible;
+    min-width: 98px;
+    white-space: nowrap;
+}
+
+.employee-pay-history-row .row-actions form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.employee-pay-history-row .row-action {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 6px 7px;
+    font-size: 12px;
+}
+
+.employee-pay-history-row .row-action .icon {
+    width: 14px;
+    height: 14px;
+}
+
+@media (max-width: 1180px) {
+    .hr-settings-form,
+    .hr-pay-preset-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hr-settings-form > label:nth-of-type(1),
+    .hr-settings-form > label:nth-of-type(2),
+    .hr-pay-preset-form label:nth-of-type(1),
+    .hr-pay-preset-form label:nth-of-type(11),
+    .hr-pay-preset-form label:nth-of-type(12) {
+        grid-column: span 2;
+    }
+
+    .hr-pay-preset-form label.form-switch {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-payroll .main,
+    .page-payroll .work-area,
+    .page-payroll .panel {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .page-payroll .panel-head {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .page-payroll .hr-range-filter {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .page-payroll .hr-range-filter .hr-period-tabs {
+        grid-column: 1 / -1;
+    }
+
+    .page-payroll .hr-range-filter label {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        width: auto;
+        min-width: 0;
+    }
+
+    .page-payroll .hr-range-filter label > span {
+        font-size: 10px;
+        line-height: 1;
+    }
+
+    .page-payroll .hr-range-filter input,
+    .page-payroll .hr-range-filter select {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        font-size: 12px;
+    }
+
+    .page-payroll .hr-range-filter button {
+        align-self: end;
+        width: 100%;
+        min-height: 38px;
+    }
+
+    .page-payroll .payroll-board {
+        padding: 0 10px 12px;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .page-payroll .payroll-weekbar {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .page-payroll .attendance-weeknav {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) 32px;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .page-payroll .attendance-weeknav > div {
+        min-width: 0;
+    }
+
+    .page-payroll .attendance-weeknav strong {
+        overflow: hidden;
+        font-size: 15px;
+        line-height: 1.15;
+        text-overflow: ellipsis;
+    }
+
+    .page-payroll .attendance-weeknav small {
+        overflow: hidden;
+        display: block;
+        font-size: 11px;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+    }
+
+    .page-payroll .attendance-week-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .page-payroll .payroll-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        margin-left: 0;
+        gap: 8px;
+    }
+
+    .page-payroll .payroll-tools .attendance-store-select,
+    .page-payroll .payroll-tools .attendance-segment,
+    .page-payroll .payroll-tools label {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .page-payroll .payroll-tools .attendance-segment a {
+        flex: 1 1 0;
+        justify-content: center;
+        min-width: 0;
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .page-payroll .payroll-tools button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .page-payroll .payroll-grid-scroll {
+        overflow-x: hidden;
+        overflow-y: visible;
+        max-width: 100%;
+        border: 0;
+        background: transparent;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .page-payroll .payroll-grid-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .page-payroll .payroll-grid,
+    .page-payroll .payroll-grid tbody,
+    .page-payroll .payroll-grid tr,
+    .page-payroll .payroll-grid td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .page-payroll .payroll-grid {
+        table-layout: auto;
+        overflow-x: hidden;
+    }
+
+    .page-payroll .payroll-grid tbody {
+        overflow-x: hidden;
+    }
+
+    .page-payroll .payroll-grid thead {
+        display: none;
+    }
+
+    .page-payroll .payroll-grid tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        margin-bottom: 10px;
+        padding: 12px;
+        border: 1px solid #eadfd5;
+        border-radius: 8px;
+        background: #fffdfa;
+    }
+
+    .page-payroll .payroll-grid td {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 7px 0;
+        border-bottom: 1px solid #f0e7de;
+        white-space: normal;
+    }
+
+    .page-payroll .payroll-grid td:last-child {
+        border-bottom: 0;
+    }
+
+    .page-payroll .payroll-grid td.attendance-empty {
+        display: block;
+        padding: 18px 12px;
+        text-align: center;
+    }
+
+    .page-payroll .payroll-grid td.attendance-empty::before {
+        content: none;
+    }
+
+    .page-payroll .payroll-grid td::before {
+        color: #817469;
+        font-size: 11px;
+        font-weight: 900;
+    }
+
+    .page-payroll .payroll-grid td:nth-child(1)::before {
+        content: "직원";
+    }
+
+    .page-payroll .payroll-grid td:nth-child(2)::before {
+        content: "근무실적";
+    }
+
+    .page-payroll .payroll-grid td:nth-child(3)::before {
+        content: "기본급";
+    }
+
+    .page-payroll .payroll-grid td:nth-child(4)::before {
+        content: "수당";
+    }
+
+    .page-payroll .payroll-grid td:nth-child(5)::before {
+        content: "지급액";
+    }
+
+    .page-payroll .payroll-grid.without-allowance td:nth-child(4)::before {
+        content: "지급액";
+    }
+
+    .page-payroll .payroll-grid td strong,
+    .page-payroll .payroll-grid td small {
+        display: inline;
+        overflow: visible;
+        margin: 0;
+        text-overflow: clip;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .page-payroll .payroll-work-cell strong + strong {
+        margin-left: 6px;
+    }
+
+    .page-payroll .payroll-grid td.payroll-work-cell {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .page-payroll .payroll-grid td.payroll-work-cell::before {
+        flex: 0 0 72px;
+    }
+
+    .page-payroll .payroll-grid td.payroll-work-cell strong {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .page-payroll .payroll-grid td small {
+        margin-left: 6px;
+    }
+
+    .page-payroll .payroll-grid td:not(.employee-cell) small {
+        display: none;
+    }
+
+    .page-payroll .payroll-grid .employee-cell {
+        padding: 0 0 7px;
+    }
+
+    .page-payroll .payroll-grid .attendance-employee {
+        align-items: center;
+        min-width: 0;
+    }
+
+    .page-payroll .payroll-grid .attendance-employee > span:last-child {
+        align-items: baseline;
+        flex-direction: row;
+        gap: 6px;
+        overflow: hidden;
+    }
+
+    .page-payroll .payroll-total-cell strong {
+        font-size: 15px;
+    }
+
+    .employees-management-area > .panel.page-cost-history-panel {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hr-settings-form,
+    .hr-pay-preset-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hr-settings-form > label:nth-of-type(1),
+    .hr-settings-form > label:nth-of-type(2),
+    .hr-pay-preset-form label:nth-of-type(1),
+    .hr-pay-preset-form label:nth-of-type(11),
+    .hr-pay-preset-form label:nth-of-type(12),
+    .hr-pay-preset-form label.form-switch {
+        grid-column: 1 / -1;
+    }
+
+    .pay-preset-row .row-actions {
+        margin-left: 0;
+    }
+}

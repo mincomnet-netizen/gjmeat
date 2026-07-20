@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# GJMEAT is a private restaurant management system.
+# Keep all pages out of search indexes until public access rules are defined.
